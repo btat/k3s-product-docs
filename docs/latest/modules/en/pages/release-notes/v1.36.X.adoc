@@ -1,7 +1,7 @@
 = v1.36.X
 :description: Upgrade to v1.36.X updates Kubernetes to v1.36.3, adds wildcard TLS SAN support, applies security fixes, and includes backports for July 2026 changes
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-11
+:revdate: 2026-12-21
 :page-revdate: {revdate}
 :page-role: -toc
 
@@ -13,6 +13,21 @@ Before upgrading from earlier releases, be sure to read the Kubernetes https://g
 
 |===
 | Version | Release date | Kubernetes | Kine | SQLite | Etcd | Containerd | Runc | Flannel | Metrics-server | Traefik | CoreDNS | Helm-controller | Local-path-provisioner
+
+| xref:#_release_v1_36_8k3s1[v1.36.8+k3s1]
+| Dec 16 2026
+| https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.36.md#v1368[v1.36.8]
+| https://github.com/k3s-io/kine/releases/tag/v0.16.10[v0.16.10]
+| https://sqlite.org/releaselog/3_54_1.html[3.54.1]
+| https://github.com/k3s-io/etcd/releases/tag/v3.6.17-k3s1[v3.6.17-k3s1]
+| https://github.com/k3s-io/containerd/releases/tag/v2.3.8-k3s1.36[v2.3.8-k3s1.36]
+| https://github.com/opencontainers/runc/releases/tag/v1.6.0[v1.6.0]
+| https://github.com/flannel-io/flannel/releases/tag/v0.28.11[v0.28.11]
+| https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.1[v0.9.1]
+| https://github.com/traefik/traefik/releases/tag/v3.8.1[v3.8.1]
+| https://github.com/coredns/coredns/releases/tag/v1.15.0[v1.15.0]
+| https://github.com/k3s-io/helm-controller/releases/tag/v0.17.11[v0.17.11]
+| https://github.com/rancher/local-path-provisioner/releases/tag/v0.0.38[v0.0.38]
 
 | xref:#_release_v1_36_7k3s1[v1.36.7+k3s1]
 | Dec 02 2026
@@ -135,6 +150,25 @@ Before upgrading from earlier releases, be sure to read the Kubernetes https://g
 | https://github.com/k3s-io/helm-controller/releases/tag/v0.17.1[v0.17.1]
 | https://github.com/rancher/local-path-provisioner/releases/tag/v0.0.35[v0.0.35]
 |===
+
+== Release https://github.com/k3s-io/k3s/releases/tag/v1.36.8+k3s1[v1.36.8+k3s1]
+// v1.36.8+k3s1
+
+This release updates Kubernetes to v1.36.8, and fixes a number of issues.
+
+For more details on what's new, see the https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.36.md#changelog-since-v1367[Kubernetes release notes].
+
+=== Changes since v1.36.7+k3s1:
+
+* Bump k3s-io images https://github.com/k3s-io/k3s/pull/15122[(#15122)]
+* Bump packaged components https://github.com/k3s-io/k3s/pull/15089[(#15089)]
+* Bump k3s-io/kubernetes and Go references https://github.com/k3s-io/k3s/pull/15131[(#15131)]
+* Bump k3s-io images https://github.com/k3s-io/k3s/pull/15142[(#15142)]
+* Backports for 2026-12 https://github.com/k3s-io/k3s/pull/15149[(#15149)]
+** Ignore and clean up etcd snapshot .part files Allow setting flannel vxlan directrouting via env var Write the passwd file in a stable order (#15074) Add apiserver-lb-policy flag for weighted-random agent load balancer … Bump etcd to v3.6.11Bump containerd to v2.3.8 Bump spegel to v0.8.3 Bump runc to v0.6.0 Bump kube-router to v2.12.1Bump kine to v0.16.10Bump tcpproxy to 20260515195445
+* Bump Traefik image to v3.8.1 and chart to 40.1.10 https://github.com/k3s-io/k3s/pull/15157[(#15157)]
+
+'''
 
 == Release https://github.com/k3s-io/k3s/releases/tag/v1.36.7+k3s1[v1.36.7+k3s1]
 // v1.36.7+k3s1

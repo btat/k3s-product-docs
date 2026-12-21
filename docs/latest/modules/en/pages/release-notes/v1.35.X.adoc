@@ -1,7 +1,7 @@
 = v1.35.X
 :description: Find updates and fixes for k3s v1.35.X releases, including Kubernetes version changes and issue resolutions
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-12-11
+:revdate: 2026-12-21
 :page-revdate: {revdate}
 :page-role: -toc
 
@@ -13,6 +13,21 @@ Before upgrading from earlier releases, be sure to read the Kubernetes https://g
 
 |===
 | Version | Release date | Kubernetes | Kine | SQLite | Etcd | Containerd | Runc | Flannel | Metrics-server | Traefik | CoreDNS | Helm-controller | Local-path-provisioner
+
+| xref:#_release_v1_35_12k3s1[v1.35.12+k3s1]
+| Dec 16 2026
+| https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.35.md#v13512[v1.35.12]
+| https://github.com/k3s-io/kine/releases/tag/v0.16.10[v0.16.10]
+| https://sqlite.org/releaselog/3_54_1.html[3.54.1]
+| https://github.com/k3s-io/etcd/releases/tag/v3.6.17-k3s1[v3.6.17-k3s1]
+| https://github.com/k3s-io/containerd/releases/tag/v2.2.10-k3s1[v2.2.10-k3s1]
+| https://github.com/opencontainers/runc/releases/tag/v1.6.0[v1.6.0]
+| https://github.com/flannel-io/flannel/releases/tag/v0.28.11[v0.28.11]
+| https://github.com/kubernetes-sigs/metrics-server/releases/tag/v0.9.1[v0.9.1]
+| https://github.com/traefik/traefik/releases/tag/v3.8.1[v3.8.1]
+| https://github.com/coredns/coredns/releases/tag/v1.15.0[v1.15.0]
+| https://github.com/k3s-io/helm-controller/releases/tag/v0.17.11[v0.17.11]
+| https://github.com/rancher/local-path-provisioner/releases/tag/v0.0.38[v0.0.38]
 
 | xref:#_release_v1_35_11k3s1[v1.35.11+k3s1]
 | Dec 02 2026
@@ -209,6 +224,30 @@ Before upgrading from earlier releases, be sure to read the Kubernetes https://g
 | https://github.com/k3s-io/helm-controller/releases/tag/v0.16.17[v0.16.17]
 | https://github.com/rancher/local-path-provisioner/releases/tag/v0.0.32[v0.0.32]
 |===
+
+== Release https://github.com/k3s-io/k3s/releases/tag/v1.35.12+k3s1[v1.35.12+k3s1]
+// v1.35.12+k3s1
+
+[WARNING]
+====
+This release upgrades Traefik chart to v40.x which includes a breaking change for the ingress-nginx migration: the provider name changes from `kubernetesIngressNginx` to `kubernetesIngressNGINX`. Check https://github.com/traefik/traefik-helm-chart/releases/tag/v40.0.0 for more details.
+====
+
+This release updates Kubernetes to v1.35.12, and fixes a number of issues.
+
+For more details on what's new, see the https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.35.md#changelog-since-v13511[Kubernetes release notes].
+
+=== Changes since v1.35.11+k3s1:
+
+* Bump k3s-io images https://github.com/k3s-io/k3s/pull/15123[(#15123)]
+* Bump packaged components https://github.com/k3s-io/k3s/pull/15088[(#15088)]
+* Bump k3s-io/kubernetes and Go references https://github.com/k3s-io/k3s/pull/15134[(#15134)]
+* Bump k3s-io images https://github.com/k3s-io/k3s/pull/15143[(#15143)]
+* Backports for 2026-12 https://github.com/k3s-io/k3s/pull/15151[(#15151)]
+** Ignore and clean up etcd snapshot .part files Allow setting flannel vxlan directrouting via env var Write the passwd file in a stable order (#15074) Add apiserver-lb-policy flag for weighted-random agent load balancer … Bump etcd to v3.6.11  Bump spegel to v0.8.3 Bump runc to v0.6.0 Bump kube-router to v2.12.1Bump kine to v0.16.10Bump tcpproxy to 20260515195445
+* Bump Traefik image to v3.8.1 and chart to 40.1.10 https://github.com/k3s-io/k3s/pull/15159[(#15159)]
+
+'''
 
 == Release https://github.com/k3s-io/k3s/releases/tag/v1.35.11+k3s1[v1.35.11+k3s1]
 // v1.35.11+k3s1
